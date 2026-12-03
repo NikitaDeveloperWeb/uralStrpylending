@@ -8,18 +8,20 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
-type Tab = "all" | "production" | "houses" | "other";
+type FilterType = "all" | "signed" | "in_production" | "in_installation" | "houses" | "other";
 
 export default function ProjectsSection() {
-  const [activeTab, setActiveTab] = useState<Tab>("all");
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredProjects = useMemo(() => {
     let filtered: Project[];
     
-    switch (activeTab) {
-      case "production":
-        // Подписанные, на производстве, на монтаже — бани и дачные дома
+    switch (activeFilter) {
+      case "signed":
+      case "in_production":
+      case "in_installation":
+        // Подписанные, На производстве, На монтаже — бани и дачные дома
         filtered = projects.filter((p) => p.category === "sauna" || p.category === "house-small");
         break;
       case "houses":
@@ -37,11 +39,13 @@ export default function ProjectsSection() {
     }
     
     return filtered;
-  }, [activeTab]);
+  }, [activeFilter]);
 
-  const tabs: { key: Tab; label: string }[] = [
-    { key: "all", label: "Все проекты" },
-    { key: "production", label: "Подписанные / На производстве / На монтаже" },
+  const filters: { key: FilterType; label: string }[] = [
+    { key: "all", label: "Все" },
+    { key: "signed", label: "Подписанные" },
+    { key: "in_production", label: "На производстве" },
+    { key: "in_installation", label: "На монтаже" },
     { key: "houses", label: "Дома" },
     { key: "other", label: "Другое" },
   ];
@@ -86,18 +90,18 @@ export default function ProjectsSection() {
         </ScrollAnimation>
 
         <ScrollAnimation delay={0.2}>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 mb-12 lg:mb-16">
-            {tabs.map((tab) => (
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 lg:mb-14">
+            {filters.map((filter) => (
               <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className={`text-sm uppercase tracking-widest transition-all duration-300 pb-2 border-b ${
-                  activeTab === tab.key
-                    ? "text-accent border-accent"
-                    : "text-text-muted border-transparent hover:text-accent"
+                key={filter.key}
+                onClick={() => setActiveFilter(filter.key)}
+                className={`px-4 sm:px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  activeFilter === filter.key
+                    ? "bg-accent text-white shadow-lg shadow-accent/20"
+                    : "bg-dark-card text-text-muted border border-line hover:border-accent hover:text-accent"
                 }`}
               >
-                {tab.label}
+                {filter.label}
               </button>
             ))}
           </div>
