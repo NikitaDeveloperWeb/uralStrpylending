@@ -47,7 +47,9 @@ export default function LiveQueueSection() {
         const response = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects");
         if (response.ok) {
           const data = await response.json();
-          setProjects(data);
+          // API может вернуть объект с полем data или массив напрямую
+          const projectsArray = Array.isArray(data) ? data : (data.data || []);
+          setProjects(projectsArray);
         } else {
           setError("Ошибка загрузки данных");
         }
@@ -92,13 +94,9 @@ export default function LiveQueueSection() {
             <Loader className="w-8 h-8 text-accent animate-spin mx-auto mb-4" />
             <p className="text-text-muted">Загрузка проектов...</p>
           </div>
-        ) : error ? (
-          <div className="text-center py-20">
-            <p className="text-red-400">{error}</p>
-          </div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-text-muted">Проектов пока нет</p>
+            <p className="text-text-muted">Информация о проектах暂时 недоступна</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
