@@ -15,7 +15,7 @@ type Submission = {
 
 const submissionsFile = path.join(process.cwd(), "data", "submissions.json");
 
-function getSubmissions() {
+function getSubmissions(): Submission[] {
   try {
     const dir = path.join(process.cwd(), "data");
     if (!fs.existsSync(dir)) {
@@ -25,7 +25,7 @@ function getSubmissions() {
       fs.writeFileSync(submissionsFile, JSON.stringify([], null, 2));
     }
     const data = fs.readFileSync(submissionsFile, "utf-8");
-    return JSON.parse(data);
+    return JSON.parse(data) as Submission[];
   } catch {
     return [];
   }
@@ -89,13 +89,13 @@ export async function GET(request: Request) {
 
   // Отмечаем все просмотренные заявки
   if (password === process.env.ADMIN_PASSWORD) {
-    const updated = submissions.map((s) => {
+    const updated = submissions.map((s: Submission) => {
       if (s.status === "new" && s.viewedAt === null) {
         return { ...s, viewedAt: new Date().toISOString(), status: "read" };
       }
       return s;
     });
-    if (updated.some((s, i) => s !== submissions[i])) {
+    if (updated.some((s: Submission, i: number) => s !== submissions[i])) {
       saveSubmissions(updated);
     }
   }
@@ -116,7 +116,7 @@ export async function DELETE(request: Request) {
   }
 
   const submissions = getSubmissions();
-  const filtered = submissions.filter((s) => s.id !== id);
+  const filtered = submissions.filter((s: Submission) => s.id !== id);
   saveSubmissions(filtered);
 
   return NextResponse.json({ message: "Заявка удалена" });
@@ -135,7 +135,7 @@ export async function PUT(request: Request) {
   }
 
   const submissions = getSubmissions();
-  const updated = submissions.map((s) => {
+  const updated = submissions.map((s: Submission) => {
     if (s.id === id) {
       return { ...s, viewedAt: new Date().toISOString(), status: "read" };
     }
