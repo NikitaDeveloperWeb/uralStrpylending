@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1796286910694",
+    "name": "Nikita Rusakov",
+    "phone": "+79518054452",
+    "email": "rusakdeveloper@gmail.com",
+    "message": "ТЕСТ",
+    "createdAt": "2026-12-03T08:35:10.694Z",
+    "status": "new"
+  },
+  {
+    "id": "1796286894673",
+    "name": "Nikita Rusakov",
+    "phone": "+79518054452",
+    "email": "rusakdeveloper@gmail.com",
+    "message": "ТЕСТ",
+    "createdAt": "2026-12-03T08:34:54.673Z",
+    "status": "new"
+  }
+]
