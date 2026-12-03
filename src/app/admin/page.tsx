@@ -23,6 +23,13 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
 
+  useEffect(() => {
+    const saved = localStorage.getItem("admin_auth");
+    if (saved === "true") {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
   const fetchSubmissions = async () => {
     setLoading(true);
     setError("");
@@ -43,6 +50,7 @@ export default function AdminPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (password === process.env.NEXT_PUBLIC_ADMIN_PASSWORD) {
+      localStorage.setItem("admin_auth", "true");
       setIsAuthenticated(true);
       fetchSubmissions();
     } else {
@@ -157,6 +165,7 @@ export default function AdminPage() {
           </div>
           <button
             onClick={() => {
+              localStorage.removeItem("admin_auth");
               setIsAuthenticated(false);
               setPassword("");
               setSubmissions([]);
