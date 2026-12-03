@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Lock, Eye, EyeOff, Trash2, LogOut, Mail, Phone, User, MessageSquare, Calendar, Clock, AlertCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { Lock, Eye, EyeOff, Trash2, LogOut, Mail, Phone, MessageSquare, Calendar, Clock, AlertCircle } from "lucide-react";
 
 type Submission = {
-  id: string;
+  _id: string;
   name: string;
   phone: string;
   email: string;
@@ -94,7 +94,6 @@ export default function AdminPage() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -104,7 +103,6 @@ export default function AdminPage() {
     }
   }, []);
 
-  // Обновляем время каждую минуту для пересчёта срочности
   useEffect(() => {
     const timer = setInterval(() => {
       setNow(Date.now());
@@ -146,8 +144,7 @@ export default function AdminPage() {
       await fetch(`/api/send-contact?password=${process.env.NEXT_PUBLIC_ADMIN_PASSWORD}&id=${id}`, {
         method: "DELETE",
       });
-      setSubmissions(submissions.filter((s) => s.id !== id));
-      setSelectedSubmission(null);
+      setSubmissions(submissions.filter((s) => s._id !== id));
     } catch {
       setError("Ошибка удаления");
     }
@@ -286,7 +283,7 @@ export default function AdminPage() {
 
               return (
                 <motion.div
-                  key={submission.id}
+                  key={submission._id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
@@ -317,7 +314,7 @@ export default function AdminPage() {
                         {getUrgencyLabel(urgency)}
                       </span>
                       <button
-                        onClick={() => handleDelete(submission.id)}
+                        onClick={() => handleDelete(submission._id)}
                         className="p-2 text-[#7a8494] hover:text-red-400 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />

@@ -322,6 +322,9 @@
         <Execute>
           <option name="pattern" value="cmd /c &quot;rmdir /s /q .next 2&gt;nul&quot;" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm install mongodb&quot;" />
+        </Execute>
       </list>
     </option>
     <option name="autoApprovedReads">
