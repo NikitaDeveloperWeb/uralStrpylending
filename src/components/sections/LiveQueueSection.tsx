@@ -58,9 +58,6 @@ export default function LiveQueueSection() {
     };
 
     fetchProjects();
-    // Обновляем каждые 2 минуты
-    const interval = setInterval(fetchProjects, 120000);
-    return () => clearInterval(interval);
   }, []);
 
   const getProgress = (stages: ProjectStage["stages"]) => {
