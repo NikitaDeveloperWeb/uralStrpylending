@@ -7,17 +7,22 @@ export async function POST(request: Request) {
 
     // Отправляем в CRM
     try {
+      const crmPayload = JSON.stringify({
+        name,
+        phone,
+        email,
+        message,
+        source: "uralstroyderevo.ru",
+        createdAt: new Date().toISOString(),
+      });
+      
       const crmResponse = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/leads", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone,
-          email,
-          message,
-          source: "uralstroyderevo.ru",
-          createdAt: new Date().toISOString(),
-        }),
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: crmPayload,
       });
       console.log(`CRM ответ: ${crmResponse.status}`);
     } catch (crmError) {
