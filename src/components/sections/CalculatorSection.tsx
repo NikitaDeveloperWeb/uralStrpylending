@@ -353,7 +353,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Терраса (+500 000 ₽)</span>
+                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Терраса</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -364,7 +364,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Гараж (+400 000 ₽)</span>
+                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Гараж</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -375,7 +375,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Балкон (+200 000 ₽)</span>
+                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Балкон</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -386,7 +386,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Веранда (+160 000 ₽)</span>
+                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Веранда</span>
                   </label>
                 </div>
               </div>
