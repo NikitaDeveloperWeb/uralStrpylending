@@ -325,6 +325,12 @@
         <Execute>
           <option name="pattern" value="cmd /c &quot;npm install mongodb&quot;" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;del /q src\app\admin\page.tsx&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;rmdir /s /q src\app\admin&quot;" />
+        </Execute>
       </list>
     </option>
     <option name="autoApprovedReads">
