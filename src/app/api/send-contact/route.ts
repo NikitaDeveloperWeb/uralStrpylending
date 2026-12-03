@@ -77,7 +77,6 @@ export async function GET(request: Request) {
   const submissions = getSubmissions();
 
   // Отмечаем все просмотренные заявки
-  const password = searchParams.get("password");
   if (password === process.env.ADMIN_PASSWORD) {
     const updated = submissions.map((s) => {
       if (s.status === "new" && s.viewedAt === null) {
