@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GigaCodeAgentSettings">
+    <option name="autoApproveEdits" value="true" />
+    <option name="autoApprovedCommands">
+      <list>
+        <Execute>
+          <option name="pattern" value="npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias &quot;@/*&quot; --use-npm --yes" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="npx create-next-app@latest uralstroy-temp --typescript --tailwind --eslint --app --src-dir --import-alias &quot;@/*&quot; --use-npm --yes" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="xcopy /E /I /Y uralstroy-temp\* ." />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item -Recurse -Force uralstroy-temp\* ." />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="npm install *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path src\components\layout, src\components\sections, src\components\ui, src\data, src\lib" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path src\app\api\send-contact" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path public\images\gallery, public\images\projects" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="npm run *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item src\img\bg-header.jpg public\images\bg-header.jpg" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="$svgContent = '@@ -background-color:#1a1713; @@ -width=800; @@ -height=600; @@ -text=Каркасный+дом; @@ -font-size=48; @@ -fill=#b18e72; '" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item src\img\* public\images\ -Force" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path src\lib\supabase, src\app\admin\login, src\app\admin\dashboard, src\app\admin\projects, src\app\admin\applications, src\app\api\applications, src\app\api\admin\projects, src\components\admin" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path src\app\admin\dashboard\_components" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Force -Path src\app\admin\projects\_components" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force src\lib\supabase, middleware.ts" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item supabase *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item middleware.ts" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cd *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="tasklist" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git status" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git commit *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="gh" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git remote *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git push *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git add *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="mkdir -p &quot;E:/Uralstroy/lending/src/fonts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -o &quot;E:/Uralstroy/lending/src/fonts/inter-bold.woff2&quot; &quot;https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTcviYwY8hg_P7gwp8kA.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -o &quot;E:/Uralstroy/lending/src/fonts/inter-regular.woff2&quot; &quot;https://fonts.gstatic.com/s/inter/v13/UcCo3FwrK3iLTcviYwY.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -o &quot;E:/Uralstroy/lending/src/fonts/inter-medium.woff2&quot; &quot;https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTcviYwY8hgPQ7gwp8kA.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -o &quot;E:/Uralstroy/lending/src/fonts/inter-bold.woff2&quot; &quot;https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTcviYwY8hg_5gP7gwp8k4.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -o &quot;E:/Uralstroy/lending/src/fonts/inter-medium.woff2&quot; &quot;https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTcviYwY8hg_P7gwp8k4.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm install @fontsource/inter&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Get-ChildItem -Path &quot;E:/Uralstroy/lending/node_modules/@fontsource/inter&quot; -Recurse -Name" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Get-ChildItem -Path &quot;E:/Uralstroy/lending/node_modules/@fontsource/inter/files&quot; -Name" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item &quot;E:/Uralstroy/lending/node_modules/@fontsource/inter/files/inter-cyrillic-400-normal.woff2&quot; &quot;E:/Uralstroy/lending/src/fonts/inter-regular.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item &quot;E:/Uralstroy/lending/node_modules/@fontsource/inter/files/inter-cyrillic-500-normal.woff2&quot; &quot;E:/Uralstroy/lending/src/fonts/inter-medium.woff2&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Get-ChildItem &quot;E:/Uralstroy/lending/src/fonts&quot; -Name" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm uninstall @fontsource/inter&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm run build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm run dev&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Stop-Process node *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npx tsc --noEmit --pretty&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;npm install better-sqlite3&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="mkdir &quot;E:/Uralstroy/lending/data&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/project&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl.exe -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/project&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl.exe -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl.exe -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/project/&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl.exe -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects/50&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python3 -c &quot;import sys,json; data=json.load(sys.stdin); statuses=set(); [statuses.add(p['status']) for p in data['data']]; print('STATUS VALUES:', sorted(statuses))&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python3 -c &quot;import sys,json; data=json.load(sys.stdin); statuses=set(); [statuses.add(p['status']) for p in data['data']]; [print(s.encode().decode('utf-8')) for s in sorted(statuses)]&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl.exe -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects&quot; -o C:\temp\projects.json" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python3 -c &quot;&#10;import json&#10;with open(r'C:\temp\projects.json', 'r', encoding='utf-8') as f:&#10;    data = json.load(f)&#10;&#10;# Get unique statuses&#10;statuses = set()&#10;for p in data['data']:&#10;    statuses.add(p['status'])&#10;&#10;print('=== STATUS VALUES ===')&#10;for s in sorted(statuses):&#10;    print(f'  - {s}')&#10;&#10;print()&#10;print('=== TOTAL PROJECTS ===')&#10;print(f'  {len(data[\&quot;data\&quot;])} projects')&#10;&#10;print()&#10;print('=== ALL FIELD NAMES (from first project) ===')&#10;fields = list(data['data'][0].keys())&#10;for f in fields:&#10;    val = data['data'][0][f]&#10;    if isinstance(val, list):&#10;        print(f'  {f}: list[{len(val)} items]')&#10;    elif isinstance(val, dict):&#10;        print(f'  {f}: object')&#10;    else:&#10;        print(f'  {f}: {type(val).__name__} = {repr(val)}')&#10;&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python3 C:\temp\analyze.py" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -s &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="npx next *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; node node_modules\next\dist\bin\next build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;if not exist E:\Uralstroy\lending\public\img mkdir E:\Uralstroy\lending\public\img &amp;&amp; xcopy /E /Y E:\Uralstroy\lending\src\img\works E:\Uralstroy\lending\public\img\works &amp;&amp; xcopy /E /Y E:\Uralstroy\lending\src\img\project E:\Uralstroy\lending\public\img\project&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -s &quot;https://geocode-maps.yandex.ru/v1/?apikey=32e50e25-8686-476a-bc3a-22ae4a2b5f38&amp;format=json&amp;geocode=Златоуст+пр.+Мира+20-г+Челябинская+область+Россия&quot; 2&gt;/dev/null" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -s &quot;https://geocode-maps.yandex.ru/v1/?format=json&amp;geocode=Златоуст+пр.+Мира+20-г+Челябинская+область+Россия&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;curl -s \&quot;https://geocode-maps.yandex.ru/v1/?format=json&amp;geocode=Златоуст+пр.+Мира+20-г\&quot;&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://geocode-maps.yandex.ru/v1/?format=json&amp;geocode=Златоуст+пр.+Мира+20-г' | ConvertTo-Json -Depth 10&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; rmdir /s /q .next &amp;&amp; node node_modules\next\dist\bin\next build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="curl -s &quot;https://nominatim.openstreetmap.org/search?format=json&amp;q=Златоуст+проспект+Мира+20-г+рынок+Гостиный+Двор&amp;limit=1&amp;accept-language=ru&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://nominatim.openstreetmap.org/search?format=json&amp;q=Златоуст+проспект+Мира+20-г&amp;limit=1&amp;accept-language=ru' | ConvertTo-Json&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://nominatim.openstreetmap.org/search?format=json&amp;q=Гостиный+Двор+Златоуст+проспект+Мира&amp;limit=3&amp;accept-language=ru' | ConvertTo-Json&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://nominatim.openstreetmap.org/search?format=json&amp;q=рынок+Златоуст+Мира+20&amp;limit=5&amp;accept-language=ru' | ConvertTo-Json&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://nominatim.openstreetmap.org/search?format=json&amp;q=Gostiny+Dvor+market+Zlatoust+Mira+20&amp;limit=5' | ConvertTo-Json&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Invoke-RestMethod -Uri 'https://nominatim.openstreetmap.org/search?format=json&amp;q=20g+prospekt+Mira+Zlatoust&amp;limit=5' | ConvertTo-Json&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="copy &quot;E:\Uralstroy\lending\public\images\luwai-6782-1743177831.webp&quot; &quot;E:\Uralstroy\lending\src\img\works\about-house.webp&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="if not *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item &quot;E:\Uralstroy\lending\public\images\luwai-6782-1743177831.webp&quot; &quot;E:\Uralstroy\lending\src\img\works\about-house.webp&quot; -Force" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item &quot;E:\Uralstroy\lending\src\img\works\banya_bg.jpg&quot; &quot;E:\Uralstroy\lending\public\img\works\banya_bg.jpg&quot; -Force" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="New-Item -ItemType Directory -Path &quot;E:\Uralstroy\lending\public\img\works&quot; -Force" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item &quot;E:\Uralstroy\lending\src\img\works\bg_2.jpg&quot; &quot;E:\Uralstroy\lending\public\img\works\bg_2.jpg&quot; -Force" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; set NEXT_DISABLE_TURBOPACK=1 &amp;&amp; node node_modules\next\dist\bin\next build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; node node_modules\next\dist\bin\next build --turbopack=false&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; set NEXT_FORCE_SERVER_TYPES=webpack &amp;&amp; node node_modules\next\dist\bin\next build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;cd E:\Uralstroy\lending &amp;&amp; npm install next@15 eslint-config-next@15&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git log *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git diff *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\lib\sqlite.ts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\types\better-sqlite3.d.ts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\Dockerfile&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\amvera.yaml&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\app\api\projects\route.ts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\app\api\admin\projects\route.ts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="rmdir /s /q &quot;E:\Uralstroy\lending\src\app\api\admin\projects&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force &quot;E:\Uralstroy\lending\src\app\api\admin\projects&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force &quot;E:\Uralstroy\lending\src\lib\mongodb.ts&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force &quot;E:\Uralstroy\lending\src\app\api\applications&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force &quot;E:\Uralstroy\lending\src\app\admin&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Remove-Item -Recurse -Force &quot;E:\Uralstroy\lending\src\components\admin&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\components\sections\InProgressSection.tsx&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="del &quot;E:\Uralstroy\lending\src\components\sections\InProgressSectionClient.tsx&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Get-Content 'E:\Uralstroy\lending\node_modules\lucide-react\index.js' | Select-String -Pattern 'CookieIcon' | Select-Object -First 1&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell -Command &quot;Get-Command magick -ErrorAction SilentlyContinue&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;rmdir /s /q .next&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;rmdir /s /q .next &amp;&amp; rmdir /s /q node_modules\.cache&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;if exist .next rmdir /s /q .next&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cmd /c &quot;rmdir /s /q .next 2&gt;nul &amp; rmdir /s /q .git 2&gt;nul &amp; echo Cleaned&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="dir /a" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cd" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git init" />
+        </Execute>
+      </list>
+    </option>
+    <option name="autoApprovedReads">
+      <list>
+        <Read>
+          <option name="pattern" value="/Users/alexandru/Projects/uralstroy/src/app/admin/layout.tsx" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/Users/alexandru/Projects/uralstroy/src/app/admin/login/page.tsx" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/Users/alexandru/Projects/uralstroy/*" />
+        </Read>
+        <Read>
+          <option name="pattern" value="$PROJECT_DIR$/../../Uuralstroy/lending/src/img/works/*" />
+        </Read>
+      </list>
+    </option>
+  </component>
+</project>
