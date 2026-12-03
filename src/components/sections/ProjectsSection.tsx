@@ -8,25 +8,41 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
-type Category = "all" | "house-big" | "house-small" | "sauna" | "other";
+type Tab = "all" | "production" | "houses" | "other";
 
 export default function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState<Category>("all");
+  const [activeTab, setActiveTab] = useState<Tab>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "all") {
-      const order: Record<string, number> = { sauna: 0, "house-big": 1, "house-small": 2, other: 3 };
-      return [...projects].sort((a, b) => (order[a.category] ?? 9) - (order[b.category] ?? 9));
+    let filtered: Project[];
+    
+    switch (activeTab) {
+      case "production":
+        // Подписанные, на производстве, на монтаже — бани и дачные дома
+        filtered = projects.filter((p) => p.category === "sauna" || p.category === "house-small");
+        break;
+      case "houses":
+        // Дома — большие дома
+        filtered = projects.filter((p) => p.category === "house-big");
+        break;
+      case "other":
+        // Другое — всё остальное
+        filtered = projects.filter((p) => p.category === "other");
+        break;
+      default:
+        // Все проекты
+        const order: Record<string, number> = { sauna: 0, "house-big": 1, "house-small": 2, other: 3 };
+        filtered = [...projects].sort((a, b) => (order[a.category] ?? 9) - (order[b.category] ?? 9));
     }
-    return projects.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+    
+    return filtered;
+  }, [activeTab]);
 
-  const categories: { key: Category; label: string }[] = [
+  const tabs: { key: Tab; label: string }[] = [
     { key: "all", label: "Все проекты" },
-    { key: "house-big", label: "Большие дома" },
-    { key: "house-small", label: "Средние дома" },
-    { key: "sauna", label: "Бани" },
+    { key: "production", label: "Подписанные / На производстве / На монтаже" },
+    { key: "houses", label: "Дома" },
     { key: "other", label: "Другое" },
   ];
 
@@ -71,17 +87,17 @@ export default function ProjectsSection() {
 
         <ScrollAnimation delay={0.2}>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 mb-12 lg:mb-16">
-            {categories.map((cat) => (
+            {tabs.map((tab) => (
               <button
-                key={cat.key}
-                onClick={() => setActiveCategory(cat.key)}
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
                 className={`text-sm uppercase tracking-widest transition-all duration-300 pb-2 border-b ${
-                  activeCategory === cat.key
+                  activeTab === tab.key
                     ? "text-accent border-accent"
                     : "text-text-muted border-transparent hover:text-accent"
                 }`}
               >
-                {cat.label}
+                {tab.label}
               </button>
             ))}
           </div>
