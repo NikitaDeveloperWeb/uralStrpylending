@@ -22,7 +22,6 @@ export async function POST(request: Request) {
       console.log(`CRM ответ: ${crmResponse.status}`);
     } catch (crmError) {
       console.error("Ошибка отправки в CRM:", crmError);
-      // Не блокируем отправку если CRM недоступен
     }
 
     console.log(`Заявка отправлена в CRM: ${name}, ${phone}`);
