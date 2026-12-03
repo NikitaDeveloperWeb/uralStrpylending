@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
 
@@ -34,7 +33,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { name, phone, email, message } = body;
 
-    // Сохраняем локально
+    // Сохраняем в админку
     const submissions = getSubmissions();
     const newSubmission = {
       id: Date.now().toString(),
@@ -48,35 +47,14 @@ export async function POST(request: Request) {
     submissions.unshift(newSubmission);
     saveSubmissions(submissions);
 
-    // Отправляем на email
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST || "smtp.gmail.com",
-      port: parseInt(process.env.EMAIL_PORT || "465"),
-      secure: true,
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD,
-      },
-    });
-
-    const mailOptions = {
-      from: process.env.EMAIL_FROM || "УралСтройДерево <uralstroyderevo@gmail.com>",
-      to: process.env.EMAIL_TO || "uralstroyderevo@gmail.com",
-      cc: process.env.EMAIL_TO_CC || "",
-      subject: `Новая заявка от ${name}`,
-      text: `\nИмя: ${name}\nТелефон: ${phone}\nEmail: ${email}\nСообщение: ${message}\nДата: ${new Date().toLocaleString('ru-RU')}\n`,
-      html: `\n        <h2>Новая заявка с сайта</h2>\n        <p><strong>Имя:</strong> ${name}</p>\n        <p><strong>Телефон:</strong> ${phone}</p>\n        <p><strong>Email:</strong> ${email || "Не указан"}</p>\n        <p><strong>Сообщение:</strong><br/>${message || "Не указано"}</p>\n        <p><strong>Дата:</strong> ${new Date().toLocaleString('ru-RU')}</p>\n      `,
-    };
-
-    await transporter.sendMail(mailOptions);
-    console.log(`Заявка сохранена и отправлена на: ${process.env.EMAIL_TO}, CC: ${process.env.EMAIL_TO_CC || "не указано"}`);
+    console.log(`Новая заявка сохранена в админку: ${name}, ${phone}`);
 
     return NextResponse.json(
       { message: "Заявка успешно отправлена" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("Ошибка отправки:", error);
+    console.error("Ошибка сохранения:", error);
     return NextResponse.json(
       { message: "Ошибка отправки" },
       { status: 500 }
