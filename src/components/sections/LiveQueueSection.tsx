@@ -4,14 +4,14 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
-import { CheckCircle, Circle, Clock, Loader } from "lucide-react";
+import { CheckCircle, Circle, Loader } from "lucide-react";
 
 type ProjectStage = {
   id: string;
   name: string;
   client: string;
   type: string;
-  stages: {
+  stages?: {
     name: string;
     status: "completed" | "in_progress" | "pending";
     date?: string;
@@ -39,7 +39,6 @@ const stageBgColors: Record<string, string> = {
 export default function LiveQueueSection() {
   const [projects, setProjects] = useState<ProjectStage[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -47,14 +46,11 @@ export default function LiveQueueSection() {
         const response = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects");
         if (response.ok) {
           const data = await response.json();
-          // API может вернуть объект с полем data или массив напрямую
           const projectsArray = Array.isArray(data) ? data : (data.data || []);
           setProjects(projectsArray);
-        } else {
-          setError("Ошибка загрузки данных");
         }
       } catch {
-        setError("Ошибка подключения к серверу");
+        // Если ошибка — просто показываем пустую секцию
       }
       setLoading(false);
     };
@@ -62,7 +58,8 @@ export default function LiveQueueSection() {
     fetchProjects();
   }, []);
 
-  const getProgress = (stages: ProjectStage["stages"]) => {
+  const getProgress = (stages?: ProjectStage["stages"]) => {
+    if (!stages || stages.length === 0) return 0;
     const completed = stages.filter((s) => s.status === "completed").length;
     return Math.round((completed / stages.length) * 100);
   };
@@ -108,7 +105,6 @@ export default function LiveQueueSection() {
                   transition={{ delay: index * 0.1 }}
                   className="bg-dark-card border border-line rounded-xl p-6 hover:border-line/60 transition-all duration-300"
                 >
-                  {/* Заголовок */}
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="text-lg font-light text-white">{project.name}</h3>
@@ -116,7 +112,6 @@ export default function LiveQueueSection() {
                     </div>
                     <p className="text-sm text-text-muted mb-4">{project.client}</p>
                     
-                    {/* Прогресс */}
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs text-text-muted">Прогресс</span>
                       <span className="text-sm font-medium text-accent">{getProgress(project.stages)}%</span>
@@ -129,9 +124,8 @@ export default function LiveQueueSection() {
                     </div>
                   </div>
 
-                  {/* Этапы */}
                   <div className="space-y-3">
-                    {project.stages.map((stage, stageIndex) => (
+                    {project.stages?.map((stage, stageIndex) => (
                       <div key={stageIndex} className="flex items-start gap-3">
                         <div className="flex-shrink-0 mt-0.5">
                           {getStageIcon(stage.status)}
