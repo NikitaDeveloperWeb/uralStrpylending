@@ -60,7 +60,7 @@ export default function HeroSection() {
           <CTAButton variant="primary" onClick={scrollToCalculator}>
             Рассчитать стоимость
           </CTAButton>
-          <CTAButton variant="secondary" className="px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-xl">
+          <CTAButton variant="secondary" className="px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-xl" onClick={scrollToProjects}>
             Смотреть проекты
           </CTAButton>
         </motion.div>
