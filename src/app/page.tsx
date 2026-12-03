@@ -6,6 +6,7 @@ import GallerySection from "@/components/sections/GallerySection";
 import AdvantagesSection from "@/components/sections/AdvantagesSection";
 import ReviewsSection from "@/components/sections/ReviewsSection";
 import FAQSection from "@/components/sections/FAQSection";
+import LiveQueueSection from "@/components/sections/LiveQueueSection";
 import ContactsSection from "@/components/sections/ContactsSection";
 import ContactFormSection from "@/components/sections/ContactFormSection";
 import Header from "@/components/layout/Header";
@@ -22,6 +23,7 @@ export default function Home() {
         <CalculatorSection />
         <GallerySection />
         <AdvantagesSection />
+        <LiveQueueSection />
         <FAQSection />
         <ReviewsSection />
         <ContactFormSection />

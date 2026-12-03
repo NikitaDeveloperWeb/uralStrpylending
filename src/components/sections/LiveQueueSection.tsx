@@ -1,0 +1,168 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import SectionTitle from "@/components/ui/SectionTitle";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
+import { CheckCircle, Circle, Clock, Loader } from "lucide-react";
+
+type ProjectStage = {
+  id: string;
+  name: string;
+  client: string;
+  type: string;
+  stages: {
+    name: string;
+    status: "completed" | "in_progress" | "pending";
+    date?: string;
+  }[];
+};
+
+const stageLabels: Record<string, string> = {
+  completed: "Завершено",
+  in_progress: "В процессе",
+  pending: "Ожидает",
+};
+
+const stageColors: Record<string, string> = {
+  completed: "text-accent",
+  in_progress: "text-yellow-400",
+  pending: "text-text-muted",
+};
+
+const stageBgColors: Record<string, string> = {
+  completed: "bg-accent/20",
+  in_progress: "bg-yellow-400/20",
+  pending: "bg-text-muted/20",
+};
+
+export default function LiveQueueSection() {
+  const [projects, setProjects] = useState<ProjectStage[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects");
+        if (response.ok) {
+          const data = await response.json();
+          setProjects(data);
+        } else {
+          setError("Ошибка загрузки данных");
+        }
+      } catch {
+        setError("Ошибка подключения к серверу");
+      }
+      setLoading(false);
+    };
+
+    fetchProjects();
+    // Обновляем каждые 2 минуты
+    const interval = setInterval(fetchProjects, 120000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const getProgress = (stages: ProjectStage["stages"]) => {
+    const completed = stages.filter((s) => s.status === "completed").length;
+    return Math.round((completed / stages.length) * 100);
+  };
+
+  const getStageIcon = (status: string) => {
+    switch (status) {
+      case "completed":
+        return <CheckCircle className="w-5 h-5 text-accent" />;
+      case "in_progress":
+        return <Loader className="w-5 h-5 text-yellow-400 animate-spin" />;
+      default:
+        return <Circle className="w-5 h-5 text-text-muted" />;
+    }
+  };
+
+  return (
+    <section className="py-16 sm:py-24 md:py-32 lg:py-40 bg-dark-surface relative bg-pattern-frame">
+      <div className="absolute top-0 left-0 right-0 h-px bg-line" />
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <ScrollAnimation>
+          <SectionTitle
+            title="Живая очередь"
+            subtitle="Отслеживайте статус ваших проектов в реальном времени"
+          />
+        </ScrollAnimation>
+
+        {loading ? (
+          <div className="text-center py-20">
+            <Loader className="w-8 h-8 text-accent animate-spin mx-auto mb-4" />
+            <p className="text-text-muted">Загрузка проектов...</p>
+          </div>
+        ) : error ? (
+          <div className="text-center py-20">
+            <p className="text-red-400">{error}</p>
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="text-center py-20">
+            <p className="text-text-muted">Проектов пока нет</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {projects.map((project, index) => (
+              <ScrollAnimation key={project.id} delay={index * 0.1}>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-dark-card border border-line rounded-xl p-6 hover:border-line/60 transition-all duration-300"
+                >
+                  {/* Заголовок */}
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-lg font-light text-white">{project.name}</h3>
+                      <span className="text-xs text-text-muted uppercase tracking-wider">{project.type}</span>
+                    </div>
+                    <p className="text-sm text-text-muted mb-4">{project.client}</p>
+                    
+                    {/* Прогресс */}
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs text-text-muted">Прогресс</span>
+                      <span className="text-sm font-medium text-accent">{getProgress(project.stages)}%</span>
+                    </div>
+                    <div className="w-full bg-line rounded-full h-2">
+                      <div
+                        className="bg-accent h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${getProgress(project.stages)}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Этапы */}
+                  <div className="space-y-3">
+                    {project.stages.map((stage, stageIndex) => (
+                      <div key={stageIndex} className="flex items-start gap-3">
+                        <div className="flex-shrink-0 mt-0.5">
+                          {getStageIcon(stage.status)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between">
+                            <p className={`text-sm font-light ${stageColors[stage.status]}`}>
+                              {stage.name}
+                            </p>
+                            {stage.date && (
+                              <span className="text-xs text-text-muted">{stage.date}</span>
+                            )}
+                          </div>
+                          <span className={`text-xs px-2 py-0.5 rounded-full ${stageBgColors[stage.status]} ${stageColors[stage.status]}`}>
+                            {stageLabels[stage.status]}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </ScrollAnimation>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
