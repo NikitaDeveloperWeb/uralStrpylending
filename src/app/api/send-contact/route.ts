@@ -7,7 +7,7 @@ export async function POST(request: Request) {
 
     // Отправляем в CRM
     try {
-      const crmResponse = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/leads", {
+      const crmResponse = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
