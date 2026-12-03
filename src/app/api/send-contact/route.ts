@@ -2,6 +2,17 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+type Submission = {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  createdAt: string;
+  viewedAt: string | null;
+  status: string;
+};
+
 const submissionsFile = path.join(process.cwd(), "data", "submissions.json");
 
 function getSubmissions() {
@@ -20,7 +31,7 @@ function getSubmissions() {
   }
 }
 
-function saveSubmissions(submissions) {
+function saveSubmissions(submissions: Submission[]) {
   const dir = path.join(process.cwd(), "data");
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
