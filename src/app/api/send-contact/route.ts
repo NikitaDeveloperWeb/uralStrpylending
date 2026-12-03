@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       email,
       message,
       createdAt: new Date().toISOString(),
+      viewedAt: null,
       status: "new",
     };
     submissions.unshift(newSubmission);
@@ -74,6 +75,21 @@ export async function GET(request: Request) {
   }
 
   const submissions = getSubmissions();
+
+  // Отмечаем все просмотренные заявки
+  const password = searchParams.get("password");
+  if (password === process.env.ADMIN_PASSWORD) {
+    const updated = submissions.map((s) => {
+      if (s.status === "new" && s.viewedAt === null) {
+        return { ...s, viewedAt: new Date().toISOString(), status: "read" };
+      }
+      return s;
+    });
+    if (updated.some((s, i) => s !== submissions[i])) {
+      saveSubmissions(updated);
+    }
+  }
+
   return NextResponse.json(submissions);
 }
 
@@ -94,4 +110,28 @@ export async function DELETE(request: Request) {
   saveSubmissions(filtered);
 
   return NextResponse.json({ message: "Заявка удалена" });
+}
+
+export async function PUT(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const password = searchParams.get("password");
+  const id = searchParams.get("id");
+
+  if (password !== process.env.ADMIN_PASSWORD) {
+    return NextResponse.json(
+      { message: "Доступ запрещён" },
+      { status: 401 }
+    );
+  }
+
+  const submissions = getSubmissions();
+  const updated = submissions.map((s) => {
+    if (s.id === id) {
+      return { ...s, viewedAt: new Date().toISOString(), status: "read" };
+    }
+    return s;
+  });
+  saveSubmissions(updated);
+
+  return NextResponse.json({ message: "Заявка отмечена" });
 }
