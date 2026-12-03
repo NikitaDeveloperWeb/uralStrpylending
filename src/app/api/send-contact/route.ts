@@ -38,6 +38,26 @@ export async function POST(request: Request) {
     const result = await submissions.insertOne(newSubmission);
     newSubmission._id = result.insertedId;
 
+    // Отправляем в CRM
+    try {
+      const crmResponse = await fetch("https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          message,
+          source: "uralstroyderevo.ru",
+          createdAt: new Date().toISOString(),
+        }),
+      });
+      console.log(`CRM ответ: ${crmResponse.status}`);
+    } catch (crmError) {
+      console.error("Ошибка отправки в CRM:", crmError);
+      // Не блокируем отправку если CRM недоступен
+    }
+
     console.log(`Новая заявка сохранена в MongoDB: ${name}, ${phone}`);
 
     return NextResponse.json(
