@@ -65,27 +65,36 @@ export default function LiveQueueSection() {
   const filteredProjects = useMemo(() => {
     if (activeFilter === "all") return projects;
     
+    const isSaunaCategory = (p: ProjectStage) => 
+      p.type === "Баня" || p.type === "Дачный дом" || p.category === "sauna" || p.category === "house-small";
+    
+    const isHouseCategory = (p: ProjectStage) => 
+      p.type === "Дом" || p.category === "house-big";
+    
+    const isOtherCategory = (p: ProjectStage) => 
+      !isSaunaCategory(p) && !isHouseCategory(p);
+    
     switch (activeFilter) {
       case "signed":
       case "in_production":
       case "in_installation":
-        return projects.filter((p) => p.type === "Баня" || p.type === "Дачный дом" || p.category === "sauna" || p.category === "house-small");
+        return projects.filter(isSaunaCategory);
       case "houses":
-        return projects.filter((p) => p.type === "Дом" || p.category === "house-big");
+        return projects.filter(isHouseCategory);
       case "other":
-        return projects.filter((p) => p.type !== "Баня" && p.type !== "Дачный дом" && p.type !== "Дом" && p.category === "other");
+        return projects.filter(isOtherCategory);
       default:
         return projects;
     }
   }, [activeFilter, projects]);
 
-  const filters: { key: FilterType; label: string }[] = [
-    { key: "all", label: "Все" },
-    { key: "signed", label: "Подписанные" },
-    { key: "in_production", label: "На производстве" },
-    { key: "in_installation", label: "На монтаже" },
-    { key: "houses", label: "Дома" },
-    { key: "other", label: "Другое" },
+  const filters: { key: FilterType; label: string; filterType: FilterType }[] = [
+    { key: "all", label: "Все", filterType: "all" },
+    { key: "signed", label: "Подписанные", filterType: "signed" },
+    { key: "in_production", label: "На производстве", filterType: "in_production" },
+    { key: "in_installation", label: "На монтаже", filterType: "in_installation" },
+    { key: "houses", label: "Дома", filterType: "houses" },
+    { key: "other", label: "Другое", filterType: "other" },
   ];
 
   const getProgress = (stages?: ProjectStage["stages"]) => {
@@ -127,9 +136,9 @@ export default function LiveQueueSection() {
               {filters.map((filter) => (
                 <button
                   key={filter.key}
-                  onClick={() => setActiveFilter(filter.key)}
+                  onClick={() => setActiveFilter(filter.filterType)}
                   className={`px-4 sm:px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-                    activeFilter === filter.key
+                    activeFilter === filter.filterType
                       ? "bg-accent text-white shadow-lg shadow-accent/20"
                       : "bg-dark-card text-text-muted border border-line hover:border-accent hover:text-accent"
                   }`}
