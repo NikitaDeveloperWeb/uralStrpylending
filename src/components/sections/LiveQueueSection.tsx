@@ -11,6 +11,7 @@ type ProjectStage = {
   name: string;
   client: string;
   type: string;
+  category?: string;
   stages?: {
     name: string;
     status: "completed" | "in_progress" | "pending";
@@ -36,7 +37,7 @@ const stageBgColors: Record<string, string> = {
   pending: "bg-text-muted/20",
 };
 
-type FilterType = "all" | "sauna" | "houses" | "other";
+type FilterType = "all" | "signed" | "in_production" | "in_installation" | "houses" | "other";
 
 export default function LiveQueueSection() {
   const [projects, setProjects] = useState<ProjectStage[]>([]);
@@ -62,13 +63,17 @@ export default function LiveQueueSection() {
   }, []);
 
   const filteredProjects = useMemo(() => {
+    if (activeFilter === "all") return projects;
+    
     switch (activeFilter) {
-      case "sauna":
-        return projects.filter((p) => p.type === "Баня" || p.type === "Дачный дом");
+      case "signed":
+      case "in_production":
+      case "in_installation":
+        return projects.filter((p) => p.type === "Баня" || p.type === "Дачный дом" || p.category === "sauna" || p.category === "house-small");
       case "houses":
-        return projects.filter((p) => p.type === "Дом");
+        return projects.filter((p) => p.type === "Дом" || p.category === "house-big");
       case "other":
-        return projects.filter((p) => p.type !== "Баня" && p.type !== "Дачный дом" && p.type !== "Дом");
+        return projects.filter((p) => p.type !== "Баня" && p.type !== "Дачный дом" && p.type !== "Дом" && p.category === "other");
       default:
         return projects;
     }
@@ -76,9 +81,9 @@ export default function LiveQueueSection() {
 
   const filters: { key: FilterType; label: string }[] = [
     { key: "all", label: "Все" },
-    { key: "sauna", label: "Подписанные" },
-    { key: "sauna", label: "На производстве" },
-    { key: "sauna", label: "На монтаже" },
+    { key: "signed", label: "Подписанные" },
+    { key: "in_production", label: "На производстве" },
+    { key: "in_installation", label: "На монтаже" },
     { key: "houses", label: "Дома" },
     { key: "other", label: "Другое" },
   ];
@@ -117,8 +122,8 @@ export default function LiveQueueSection() {
             <p className="text-text-muted">Загрузка проектов...</p>
           </div>
         ) : (
-          <>
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 lg:mb-14">
+          <div className="space-y-10">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
               {filters.map((filter) => (
                 <button
                   key={filter.key}
@@ -140,60 +145,60 @@ export default function LiveQueueSection() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {filteredProjects.map((project, index) => (
-              <ScrollAnimation key={project.id} delay={index * 0.1}>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-dark-card border border-line rounded-xl p-6 hover:border-line/60 transition-all duration-300"
-                >
-                  <div className="mb-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-lg font-light text-white">{project.name}</h3>
-                      <span className="text-xs text-text-muted uppercase tracking-wider">{project.type}</span>
-                    </div>
-                    <p className="text-sm text-text-muted mb-4">{project.client}</p>
-                    
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-text-muted">Прогресс</span>
-                      <span className="text-sm font-medium text-accent">{getProgress(project.stages)}%</span>
-                    </div>
-                    <div className="w-full bg-line rounded-full h-2">
-                      <div
-                        className="bg-accent h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${getProgress(project.stages)}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    {project.stages?.map((stage, stageIndex) => (
-                      <div key={stageIndex} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 mt-0.5">
-                          {getStageIcon(stage.status)}
+                  <ScrollAnimation key={project.id} delay={index * 0.1}>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      className="bg-dark-card border border-line rounded-xl p-6 hover:border-line/60 transition-all duration-300"
+                    >
+                      <div className="mb-6">
+                        <div className="flex items-center justify-between mb-3">
+                          <h3 className="text-lg font-light text-white">{project.name}</h3>
+                          <span className="text-xs text-text-muted uppercase tracking-wider">{project.type}</span>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between">
-                            <p className={`text-sm font-light ${stageColors[stage.status]}`}>
-                              {stage.name}
-                            </p>
-                            {stage.date && (
-                              <span className="text-xs text-text-muted">{stage.date}</span>
-                            )}
-                          </div>
-                          <span className={`text-xs px-2 py-0.5 rounded-full ${stageBgColors[stage.status]} ${stageColors[stage.status]}`}>
-                            {stageLabels[stage.status]}
-                          </span>
+                        <p className="text-sm text-text-muted mb-4">{project.client}</p>
+                        
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs text-text-muted">Прогресс</span>
+                          <span className="text-sm font-medium text-accent">{getProgress(project.stages)}%</span>
+                        </div>
+                        <div className="w-full bg-line rounded-full h-2">
+                          <div
+                            className="bg-accent h-2 rounded-full transition-all duration-500"
+                            style={{ width: `${getProgress(project.stages)}%` }}
+                          />
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </ScrollAnimation>
-            ))}
-          </div>
+
+                      <div className="space-y-3">
+                        {project.stages?.map((stage, stageIndex) => (
+                          <div key={stageIndex} className="flex items-start gap-3">
+                            <div className="flex-shrink-0 mt-0.5">
+                              {getStageIcon(stage.status)}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between">
+                                <p className={`text-sm font-light ${stageColors[stage.status]}`}>
+                                  {stage.name}
+                                </p>
+                                {stage.date && (
+                                  <span className="text-xs text-text-muted">{stage.date}</span>
+                                )}
+                              </div>
+                              <span className={`text-xs px-2 py-0.5 rounded-full ${stageBgColors[stage.status]} ${stageColors[stage.status]}`}>
+                                {stageLabels[stage.status]}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </ScrollAnimation>
+                ))}
+              </div>
             )}
-          </>
+          </div>
         )}
       </div>
     </section>
