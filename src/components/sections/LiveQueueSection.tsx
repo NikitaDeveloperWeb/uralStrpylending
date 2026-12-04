@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
@@ -36,9 +36,12 @@ const stageBgColors: Record<string, string> = {
   pending: "bg-text-muted/20",
 };
 
+type FilterType = "all" | "sauna" | "houses" | "other";
+
 export default function LiveQueueSection() {
   const [projects, setProjects] = useState<ProjectStage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -57,6 +60,28 @@ export default function LiveQueueSection() {
 
     fetchProjects();
   }, []);
+
+  const filteredProjects = useMemo(() => {
+    switch (activeFilter) {
+      case "sauna":
+        return projects.filter((p) => p.type === "Баня" || p.type === "Дачный дом");
+      case "houses":
+        return projects.filter((p) => p.type === "Дом");
+      case "other":
+        return projects.filter((p) => p.type !== "Баня" && p.type !== "Дачный дом" && p.type !== "Дом");
+      default:
+        return projects;
+    }
+  }, [activeFilter, projects]);
+
+  const filters: { key: FilterType; label: string }[] = [
+    { key: "all", label: "Все" },
+    { key: "sauna", label: "Подписанные" },
+    { key: "sauna", label: "На производстве" },
+    { key: "sauna", label: "На монтаже" },
+    { key: "houses", label: "Дома" },
+    { key: "other", label: "Другое" },
+  ];
 
   const getProgress = (stages?: ProjectStage["stages"]) => {
     if (!stages || stages.length === 0) return 0;
@@ -91,13 +116,30 @@ export default function LiveQueueSection() {
             <Loader className="w-8 h-8 text-accent animate-spin mx-auto mb-4" />
             <p className="text-text-muted">Загрузка проектов...</p>
           </div>
-        ) : projects.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-text-muted">Информация о проектах暂时 недоступна</p>
-          </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {projects.map((project, index) => (
+          <>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 lg:mb-14">
+              {filters.map((filter) => (
+                <button
+                  key={filter.key}
+                  onClick={() => setActiveFilter(filter.key)}
+                  className={`px-4 sm:px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+                    activeFilter === filter.key
+                      ? "bg-accent text-white shadow-lg shadow-accent/20"
+                      : "bg-dark-card text-text-muted border border-line hover:border-accent hover:text-accent"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+            {filteredProjects.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-text-muted">Проектов в этой категории暂时 нет</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                {filteredProjects.map((project, index) => (
               <ScrollAnimation key={project.id} delay={index * 0.1}>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -150,6 +192,8 @@ export default function LiveQueueSection() {
               </ScrollAnimation>
             ))}
           </div>
+            )}
+          </>
         )}
       </div>
     </section>
