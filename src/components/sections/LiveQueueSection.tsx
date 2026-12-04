@@ -37,12 +37,12 @@ const stageBgColors: Record<string, string> = {
   pending: "bg-text-muted/20",
 };
 
-type FilterType = "all" | "signed" | "in_production" | "in_installation" | "houses" | "other";
+type FilterType = "signed" | "in_production" | "in_installation" | "houses" | "other";
 
 export default function LiveQueueSection() {
   const [projects, setProjects] = useState<ProjectStage[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
+  const [activeFilter, setActiveFilter] = useState<FilterType>("signed");
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -63,33 +63,70 @@ export default function LiveQueueSection() {
   }, []);
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === "all") return projects;
+    // Фильтруем только проекты, которые НЕ завершены
+    const activeProjects = projects.filter((p) => {
+      if (!p.stages || p.stages.length === 0) return true;
+      // Если все stages завершены - проект завершён, не показываем
+      return p.stages.some((s) => s.status !== "completed");
+    });
     
-    const isSaunaCategory = (p: ProjectStage) => 
+    const isSaunaType = (p: ProjectStage) => 
       p.type === "Баня" || p.type === "Дачный дом" || p.category === "sauna" || p.category === "house-small";
     
-    const isHouseCategory = (p: ProjectStage) => 
+    const isHouseType = (p: ProjectStage) => 
       p.type === "Дом" || p.category === "house-big";
-    
-    const isOtherCategory = (p: ProjectStage) => 
-      !isSaunaCategory(p) && !isHouseCategory(p);
     
     switch (activeFilter) {
       case "signed":
+        // Подписанные - бани со статусом "создан" (первый stage pending или нет stages)
+        return activeProjects.filter((p) => {
+          if (!isSaunaType(p)) return false;
+          if (!p.stages || p.stages.length === 0) return true;
+          // Если первый stage в статусе pending - проект подписан
+          return p.stages[0].status === "pending";
+        });
+      
       case "in_production":
+        // На производстве - бани, которые сейчас на производстве
+        return activeProjects.filter((p) => {
+          if (!isSaunaType(p)) return false;
+          if (!p.stages || p.stages.length === 0) return false;
+          // Ищем stage "производство" или "изготовление" со статусом in_progress
+          return p.stages.some((s) => 
+            (s.name.toLowerCase().includes("производство") || s.name.toLowerCase().includes("изготовл")) &&
+            s.status === "in_progress"
+          );
+        });
+      
       case "in_installation":
-        return projects.filter(isSaunaCategory);
+        // На монтаже - бани, которые сейчас на монтаже
+        return activeProjects.filter((p) => {
+          if (!isSaunaType(p)) return false;
+          if (!p.stages || p.stages.length === 0) return false;
+          // Ищем stage "монтаж" или "установка" со статусом in_progress
+          return p.stages.some((s) => 
+            (s.name.toLowerCase().includes("монтаж") || s.name.toLowerCase().includes("установк")) &&
+            s.status === "in_progress"
+          );
+        });
+      
       case "houses":
-        return projects.filter(isHouseCategory);
+        // Дома - все большие дома, которые в работе
+        return activeProjects.filter((p) => isHouseType(p));
+      
       case "other":
-        return projects.filter(isOtherCategory);
+        // Другое - всё остальное, что в работе
+        return activeProjects.filter((p) => {
+          if (isSaunaType(p) || isHouseType(p)) return false;
+          return true;
+        });
+      
       default:
-        return projects;
+        return activeProjects;
     }
   }, [activeFilter, projects]);
 
   const filters: { key: FilterType; label: string; filterType: FilterType }[] = [
-    { key: "all", label: "Все", filterType: "all" },
     { key: "signed", label: "Подписанные", filterType: "signed" },
     { key: "in_production", label: "На производстве", filterType: "in_production" },
     { key: "in_installation", label: "На монтаже", filterType: "in_installation" },
