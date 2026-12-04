@@ -40,14 +40,14 @@ export default function Header() {
         animate={{ y: 0 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-background/95 backdrop-blur-sm border-b border-line py-3"
-            : "bg-transparent py-5"
+            ? "bg-beige/95 backdrop-blur-sm border-b border-line py-3"
+            : "bg-beige py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
           <a
             href="#"
-            className="flex items-center gap-2 text-foreground font-bold text-xl"
+            className="flex items-center gap-2 text-black font-bold text-xl"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -66,7 +66,7 @@ export default function Header() {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className="text-foreground hover:text-accent font-medium transition-colors text-base uppercase tracking-widest"
+                className="text-black hover:text-accent font-medium transition-colors text-base uppercase tracking-widest"
               >
                 {item.label}
               </a>
@@ -77,7 +77,7 @@ export default function Header() {
           </nav>
 
           <button
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden p-2 text-black"
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-6 h-6" />
@@ -100,7 +100,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 h-full w-64 sm:w-72 bg-background shadow-xl z-50 p-4 sm:p-6 border-l border-line"
+              className="fixed right-0 top-0 h-full w-64 sm:w-72 bg-beige shadow-xl z-50 p-4 sm:p-6 border-l border-line"
             >
               <div className="flex justify-end mb-8">
                 <button onClick={() => setIsMobileMenuOpen(false)}>
@@ -116,7 +116,7 @@ export default function Header() {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className="text-foreground font-medium py-3 border-b border-line hover:text-accent transition-colors text-base uppercase tracking-widest"
+                    className="text-black font-medium py-3 border-b border-line hover:text-accent transition-colors text-base uppercase tracking-widest"
                   >
                     {item.label}
                   </a>

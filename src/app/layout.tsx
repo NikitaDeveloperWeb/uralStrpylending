@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import StructuredData from "@/components/seo/StructuredData";
 import CookieBanner from "@/components/ui/CookieBanner";
+import PopupModal from "@/components/ui/PopupModal";
 
 const inter = localFont({
   src: [
@@ -96,6 +97,7 @@ export default function RootLayout({
       </head>
       <body>{children}
         <CookieBanner />
+        <PopupModal />
       </body>
     </html>
   );

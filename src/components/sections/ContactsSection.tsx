@@ -6,7 +6,7 @@ import ScrollAnimation from "@/components/ui/ScrollAnimation";
 
 export default function ContactsSection() {
   return (
-    <section id="contacts" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-dark-surface relative bg-pattern-frame">
+    <section id="contacts" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative bg-pattern-frame">
       <div className="absolute top-0 left-0 right-0 h-px bg-line" />
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>

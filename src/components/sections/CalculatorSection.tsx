@@ -182,7 +182,7 @@ export default function CalculatorSection() {
   };
 
   return (
-    <section id="calculator" className="py-24 md:py-32 lg:py-40 bg-[#f5f6f8] relative border-b border-[#e0e3e8]">
+    <section id="calculator" className="py-24 md:py-32 lg:py-40 bg-dark-surface relative border-b border-line">
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>
           <SectionTitle
@@ -194,10 +194,10 @@ export default function CalculatorSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           <ScrollAnimation direction="left" className="lg:col-span-2">
-            <div className="space-y-6 sm:space-y-8 lg:space-y-10 bg-white p-3 sm:p-6 md:p-8 lg:p-12 border border-[#e0e3e8] shadow-sm rounded-lg">
+            <div className="space-y-6 sm:space-y-8 lg:space-y-10 bg-background p-3 sm:p-6 md:p-8 lg:p-12 border border-line shadow-sm rounded-lg">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-10">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Тип постройки
                   </label>
                   <select
@@ -205,7 +205,7 @@ export default function CalculatorSection() {
                     onChange={(e) =>
                       updateField("type", e.target.value as BuildingType)
                     }
-                    className="w-full px-0 py-3 bg-transparent border-b border-[#d0d3d8] focus:border-accent text-[#0f1419] font-light transition-colors"
+                    className="w-full px-0 py-3 bg-transparent border-b border-line focus:border-accent text-foreground font-light transition-colors"
                   >
                     <option value="house">Каркасный дом</option>
                     <option value="sauna">Баня</option>
@@ -214,7 +214,7 @@ export default function CalculatorSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Площадь (м²): {form.area}
                   </label>
                   <input
@@ -236,7 +236,7 @@ export default function CalculatorSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Этажность
                   </label>
                   <select
@@ -247,7 +247,7 @@ export default function CalculatorSection() {
                         parseInt(e.target.value) as 1 | 2
                       )
                     }
-                    className="w-full px-0 py-3 bg-transparent border-b border-[#d0d3d8] focus:border-accent text-[#0f1419] font-light transition-colors"
+                    className="w-full px-0 py-3 bg-transparent border-b border-line focus:border-accent text-foreground font-light transition-colors"
                   >
                     <option value={1}>1 этаж</option>
                     <option value={2}>2 этажа</option>
@@ -255,7 +255,7 @@ export default function CalculatorSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Тип фундамента
                   </label>
                   <select
@@ -269,7 +269,7 @@ export default function CalculatorSection() {
                         updatePileCount(evenPiles);
                       }
                     }}
-                    className="w-full px-0 py-3 bg-transparent border-b border-[#d0d3d8] focus:border-accent text-[#0f1419] font-light transition-colors"
+                    className="w-full px-0 py-3 bg-transparent border-b border-line focus:border-accent text-foreground font-light transition-colors"
                   >
                     <option value="tape">Ленточный</option>
                     <option value="pile">Свайный</option>
@@ -279,7 +279,7 @@ export default function CalculatorSection() {
 
                 {form.foundation === "pile" && (
                   <div>
-                    <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                    <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                       Количество свай: {form.pileCount} ({(form.pileCount * 6000).toLocaleString("ru-RU")} ₽)
                     </label>
                     <input
@@ -300,7 +300,7 @@ export default function CalculatorSection() {
                 )}
 
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Тип крыши
                   </label>
                   <select
@@ -311,7 +311,7 @@ export default function CalculatorSection() {
                         e.target.value as "single" | "gable" | "hip"
                       )
                     }
-                    className="w-full px-0 py-3 bg-transparent border-b border-[#d0d3d8] focus:border-accent text-[#0f1419] font-light transition-colors"
+                    className="w-full px-0 py-3 bg-transparent border-b border-line focus:border-accent text-foreground font-light transition-colors"
                   >
                     <option value="single">Односкатная</option>
                     <option value="gable">Двускатная</option>
@@ -320,7 +320,7 @@ export default function CalculatorSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-widest mb-3 text-[#4a5568]">
+                  <label className="block text-xs uppercase tracking-widest mb-3 text-text-muted">
                     Уровень отделки
                   </label>
                   <select
@@ -331,7 +331,7 @@ export default function CalculatorSection() {
                         e.target.value as "exterior" | "turnkey"
                       )
                     }
-                    className="w-full px-0 py-3 bg-transparent border-b border-[#d0d3d8] focus:border-accent text-[#0f1419] font-light transition-colors"
+                    className="w-full px-0 py-3 bg-transparent border-b border-line focus:border-accent text-foreground font-light transition-colors"
                   >
                     <option value="exterior">Внешняя отделка</option>
                     <option value="turnkey">Под ключ</option>
@@ -340,7 +340,7 @@ export default function CalculatorSection() {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-widest mb-6 text-[#4a5568]">
+                <label className="block text-xs uppercase tracking-widest mb-6 text-text-muted">
                   Дополнительные опции
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
@@ -353,7 +353,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Терраса</span>
+                    <span className="text-xs sm:text-sm text-text-muted font-light group-hover:text-foreground transition-colors">Терраса</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -364,7 +364,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Гараж</span>
+                    <span className="text-xs sm:text-sm text-text-muted font-light group-hover:text-foreground transition-colors">Гараж</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -375,7 +375,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Балкон</span>
+                    <span className="text-xs sm:text-sm text-text-muted font-light group-hover:text-foreground transition-colors">Балкон</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
@@ -386,7 +386,7 @@ export default function CalculatorSection() {
                       }
                       className="w-5 h-5 sm:w-4 sm:h-4 accent-accent"
                     />
-                    <span className="text-xs sm:text-sm text-[#4a5568] font-light group-hover:text-[#1a1f28] transition-colors">Веранда</span>
+                    <span className="text-xs sm:text-sm text-text-muted font-light group-hover:text-foreground transition-colors">Веранда</span>
                   </label>
                 </div>
               </div>
@@ -394,8 +394,8 @@ export default function CalculatorSection() {
           </ScrollAnimation>
 
           <ScrollAnimation direction="right">
-            <div className="bg-white p-4 sm:p-6 lg:p-8 border border-[#e0e3e8] shadow-sm lg:sticky lg:top-24 rounded-lg">
-              <h3 className="text-xs uppercase tracking-widest mb-6 text-[#0f1419]">Примерная стоимость</h3>
+            <div className="bg-background p-4 sm:p-6 lg:p-8 border border-line shadow-sm lg:sticky lg:top-24 rounded-lg">
+              <h3 className="text-xs uppercase tracking-widest mb-6 text-foreground">Примерная стоимость</h3>
 
               <motion.div
                 key={calculatedPrice}
@@ -408,12 +408,12 @@ export default function CalculatorSection() {
               </motion.div>
 
               {form.foundation === "pile" && (
-                <p className="text-xs text-[#4a5568] font-light mb-2 leading-relaxed">
+                <p className="text-xs text-text-muted font-light mb-2 leading-relaxed">
                   Сваи: {form.pileCount} шт × {pilePrice.toLocaleString("ru-RU")} ₽
                 </p>
               )}
 
-              <p className="text-xs text-[#4a5568] font-light mb-8 leading-relaxed">
+              <p className="text-xs text-text-muted font-light mb-8 leading-relaxed">
                 * Цена ориентировочная. Точную стоимость рассчитает наш
                 менеджер.
               </p>

@@ -8,7 +8,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
-type FilterType = "all" | "signed" | "in_production" | "in_installation" | "houses" | "other";
+type FilterType = "all" | "saunas" | "houses" | "dachas" | "other";
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
@@ -16,37 +16,33 @@ export default function ProjectsSection() {
 
   const filteredProjects = useMemo(() => {
     let filtered: Project[];
-    
+
     switch (activeFilter) {
-      case "signed":
-      case "in_production":
-      case "in_installation":
-        // Подписанные, На производстве, На монтаже — бани и дачные дома
-        filtered = projects.filter((p) => p.category === "sauna" || p.category === "house-small");
+      case "saunas":
+        filtered = projects.filter((p) => p.category === "sauna");
         break;
       case "houses":
-        // Дома — большие дома
         filtered = projects.filter((p) => p.category === "house-big");
         break;
+      case "dachas":
+        filtered = projects.filter((p) => p.category === "house-small");
+        break;
       case "other":
-        // Другое — всё остальное
         filtered = projects.filter((p) => p.category === "other");
         break;
       default:
-        // Все проекты
         const order: Record<string, number> = { sauna: 0, "house-big": 1, "house-small": 2, other: 3 };
         filtered = [...projects].sort((a, b) => (order[a.category] ?? 9) - (order[b.category] ?? 9));
     }
-    
+
     return filtered;
   }, [activeFilter]);
 
   const filters: { key: FilterType; label: string }[] = [
     { key: "all", label: "Все" },
-    { key: "signed", label: "Подписанные" },
-    { key: "in_production", label: "На производстве" },
-    { key: "in_installation", label: "На монтаже" },
+    { key: "saunas", label: "Бани" },
     { key: "houses", label: "Дома" },
+    { key: "dachas", label: "Дачные дома" },
     { key: "other", label: "Другое" },
   ];
 
@@ -79,7 +75,7 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-dark-surface relative bg-pattern-frame">
+    <section id="projects" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative bg-pattern-frame">
       <div className="absolute top-0 left-0 right-0 h-px bg-line" />
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>
@@ -110,7 +106,7 @@ export default function ProjectsSection() {
         {filteredProjects.length === 0 ? (
           <p className="text-text-muted text-center py-16">Нет проектов в этой категории</p>
         ) : (
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
             <AnimatePresence>
               {filteredProjects.map((project, index) => (
                 <motion.div
@@ -123,7 +119,7 @@ export default function ProjectsSection() {
                   className="group"
                 >
                   <div
-                    className="relative h-64 sm:h-80 md:h-96 bg-dark-card mb-3 sm:mb-4 overflow-hidden border border-line group-hover:border-accent transition-colors duration-300 rounded-xl cursor-pointer"
+                    className="relative h-80 sm:h-96 md:h-[28rem] bg-dark-card mb-3 sm:mb-4 overflow-hidden border border-line group-hover:border-accent transition-colors duration-300 rounded-xl cursor-pointer"
                     onClick={() => openLightbox(index)}
                   >
                     <img
@@ -138,7 +134,7 @@ export default function ProjectsSection() {
                           e.stopPropagation();
                           openLightbox(index);
                         }}
-                        className="flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-white text-sm hover:bg-white/30 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 bg-foreground/20 backdrop-blur-sm rounded-lg text-foreground text-sm hover:bg-foreground/30 transition-colors"
                       >
                         <Maximize2 className="w-4 h-4" />
                         <span>Развернуть</span>
@@ -168,7 +164,7 @@ export default function ProjectsSection() {
           >
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 text-white hover:text-accent transition-colors z-10"
+              className="absolute top-6 right-6 text-foreground hover:text-accent transition-colors z-10"
             >
               <X className="w-8 h-8" />
             </button>
@@ -178,7 +174,7 @@ export default function ProjectsSection() {
                 e.stopPropagation();
                 prevImage();
               }}
-              className="absolute left-4 sm:left-8 text-white hover:text-accent transition-colors z-10 p-2"
+              className="absolute left-4 sm:left-8 text-foreground hover:text-accent transition-colors z-10 p-2"
             >
               <ChevronLeft className="w-10 h-10" />
             </button>
@@ -206,7 +202,7 @@ export default function ProjectsSection() {
                   {/* Описание */}
                   <div className="lg:w-2/5 xl:w-3/5 p-6 sm:p-8 flex flex-col">
                     <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin">
-                      <h3 className="text-2xl sm:text-3xl font-light text-white mb-4">{filteredProjects[lightboxIndex].title}</h3>
+                      <h3 className="text-2xl sm:text-3xl font-light text-foreground mb-4">{filteredProjects[lightboxIndex].title}</h3>
                       
                       <div className="mb-6">
                         <div className="text-3xl font-light text-accent mb-1">
@@ -216,8 +212,8 @@ export default function ProjectsSection() {
                       </div>
                       
                       <div className="border-t border-line pt-6">
-                        <h4 className="text-sm font-medium text-white/80 uppercase tracking-wider mb-4">Описание</h4>
-                        <div className="text-white/90 text-sm sm:text-base leading-relaxed space-y-3">
+                        <h4 className="text-sm font-medium text-foreground/80 uppercase tracking-wider mb-4">Описание</h4>
+                        <div className="text-foreground/90 text-sm sm:text-base leading-relaxed space-y-3">
                           {filteredProjects[lightboxIndex].description.split('\n').filter(Boolean).map((paragraph, idx) => (
                             <p key={idx} className="font-light">{paragraph}</p>
                           ))}
@@ -241,12 +237,12 @@ export default function ProjectsSection() {
                 e.stopPropagation();
                 nextImage();
               }}
-              className="absolute right-4 sm:right-8 text-white hover:text-accent transition-colors z-10 p-2"
+              className="absolute right-4 sm:right-8 text-foreground hover:text-accent transition-colors z-10 p-2"
             >
               <ChevronRight className="w-10 h-10" />
             </button>
 
-            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white/60 text-sm">
+            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-foreground/60 text-sm">
               {lightboxIndex + 1} / {filteredProjects.length}
             </div>
           </motion.div>

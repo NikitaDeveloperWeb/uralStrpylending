@@ -337,6 +337,57 @@
         <Execute>
           <option name="pattern" value="cmd /c &quot;npm uninstall mongodb&quot;" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="Get-ChildItem -Path E:\ -Filter &quot;pierrot-ui-*&quot; -Directory -Recurse -ErrorAction SilentlyContinue" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="pwd" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git push" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="ConvertFrom-Json" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Invoke-WebRequest -Uri &quot;https://uralstroysrm-rusakdeveloper.mia0.amvera.tech/api/projects&quot; -UseBasicParsing" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; npm run build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; Remove-Item -Recurse -Force .next; npm run build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;Invoke-WebRequest -Uri 'https://efrembania.ru' -UseBasicParsing | Select-Object -ExpandProperty Content&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; Remove-Item -Recurse -Force .next; npm run dev&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; npm run dev&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;Get-Process -Name node -ErrorAction SilentlyContinue | Stop-Process -Force&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; if (Test-Path .next) { Remove-Item -Recurse -Force .next }; npm run dev&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; if (Test-Path .next) { Remove-Item -Recurse -Force .next }; npm run build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; Remove-Item -Recurse -Force .next,node_modules/.cache; npm run build&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; git status&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; git diff HEAD -- src/app/globals.css src/app/page.tsx src/components/sections/LiveQueueSection.tsx src/components/sections/ProjectsSection.tsx&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="powershell.exe -ExecutionPolicy Bypass -NoProfile -Command &quot;cd E:/Uralstroy/lending; git log -n 3 --oneline&quot;" />
+        </Execute>
       </list>
     </option>
     <option name="autoApprovedReads">
@@ -352,6 +403,15 @@
         </Read>
         <Read>
           <option name="pattern" value="$PROJECT_DIR$/../../Uuralstroy/lending/src/img/works/*" />
+        </Read>
+        <Read>
+          <option name="pattern" value="$PROJECT_DIR$/../../Uuralstroy/lending/src/data/projects.json" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/Users/gnilyu/Projects/final/PN/test23/6_1.png" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/Users/gnilyu/Projects/final/PN/test23/*" />
         </Read>
       </list>
     </option>

@@ -63,7 +63,7 @@ export default function ReviewsSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 md:py-32 lg:py-40 bg-[#f5f6f8] relative border-b border-[#e0e3e8]">
+    <section className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative border-b border-line">
       <div className="max-w-4xl xl:max-w-5xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>
           <SectionTitle
@@ -82,14 +82,14 @@ export default function ReviewsSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -50 }}
                 transition={{ duration: 0.4 }}
-                className="bg-white p-6 sm:p-8 md:p-10 lg:p-12 border border-[#e0e3e8] shadow-sm rounded-lg"
+                className="bg-background p-6 sm:p-8 md:p-10 lg:p-12 border border-line shadow-sm rounded-lg"
               >
                 <div className="flex items-start gap-4 sm:gap-6 mb-6">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 bg-accent rounded-full flex items-center justify-center text-background font-light flex-shrink-0">
                     {reviews[currentIndex].name.charAt(0)}
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-lg lg:text-xl font-light text-[#0f1419] mb-1">
+                    <h4 className="text-lg lg:text-xl font-light text-foreground mb-1">
                       {reviews[currentIndex].name}
                     </h4>
                     <p className="text-xs sm:text-sm text-text-muted uppercase tracking-wider">
@@ -101,7 +101,7 @@ export default function ReviewsSection() {
 
                 <div className="mb-6">{renderStars(reviews[currentIndex].rating)}</div>
 
-                <p className="text-base lg:text-lg text-[#0f1419] font-light leading-relaxed italic">
+                <p className="text-base lg:text-lg text-foreground font-light leading-relaxed italic">
                   &ldquo;{reviews[currentIndex].text}&rdquo;
                 </p>
               </motion.div>
@@ -110,7 +110,7 @@ export default function ReviewsSection() {
             <div className="flex items-center justify-center gap-4 mt-8">
               <button
                 onClick={prev}
-                className="p-2 sm:p-3 border border-[#d0d3d8] text-[#0f1419] hover:border-accent hover:text-accent transition-all rounded"
+                className="p-2 sm:p-3 border border-line text-foreground hover:border-accent hover:text-accent transition-all rounded"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -123,7 +123,7 @@ export default function ReviewsSection() {
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex
                         ? "bg-accent w-6"
-                        : "bg-[#d0d3d8] hover:bg-accent/50"
+                        : "bg-line hover:bg-accent/50"
                     }`}
                   />
                 ))}
@@ -131,7 +131,7 @@ export default function ReviewsSection() {
 
               <button
                 onClick={next}
-                className="p-2 sm:p-3 border border-[#d0d3d8] text-[#0f1419] hover:border-accent hover:text-accent transition-all rounded"
+                className="p-2 sm:p-3 border border-line text-foreground hover:border-accent hover:text-accent transition-all rounded"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
