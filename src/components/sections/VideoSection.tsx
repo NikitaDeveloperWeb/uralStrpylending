@@ -45,8 +45,8 @@ export default function VideoSection() {
                   muted
                   loop
                   preload="metadata"
-                  onMouseEnter={(e) => e.target.play()}
-                  onMouseLeave={(e) => e.target.pause()}
+                  onMouseEnter={(e) => (e.target as HTMLVideoElement).play()}
+                  onMouseLeave={(e) => (e.target as HTMLVideoElement).pause()}
                   suppressHydrationWarning
                 />
 
