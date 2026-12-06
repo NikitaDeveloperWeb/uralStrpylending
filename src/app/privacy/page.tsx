@@ -4,7 +4,7 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-4xl mx-auto px-6">
         <h1 className="text-4xl font-light mb-12">Политика конфиденциальности</h1>
 
-        <div className="space-y-8 text-[#d8dce4] font-light">
+        <div className="space-y-8 text-foreground font-light">
           <section>
             <h2 className="text-2xl font-light mb-4 text-accent" id="general">1. Общие положения</h2>
             <p className="text-base leading-relaxed mb-4">
