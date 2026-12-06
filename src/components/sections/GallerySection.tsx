@@ -6,32 +6,36 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import SectionTitle from "@/components/ui/SectionTitle";
 
-import img1 from "../../img/works/36261759328234_OGlJFwG3exSp_768x380.jpg";
-import img2 from "../../img/works/3c3f3819a29340c28eac8ab161473471a83ae97e.webp";
-import img3 from "../../img/works/650_1-768x576.jpg";
-import img4 from "../../img/works/86040c1792b70e8e2e57dc8fd618d7fe.jpg";
-import img5 from "../../img/works/banya1.jpg";
-import img6 from "../../img/works/banya3.webp";
-import img7 from "../../img/works/banya_4x4.jpg";
-import img8 from "../../img/works/bj2l3mujbphwq63ik39tb86wq3o3m8ia.webp";
-import img9 from "../../img/works/home5.jpg";
-import img10 from "../../img/works/karkas1.jpg";
-import img11 from "../../img/works/luwai-6782-1743177831.webp";
-import img12 from "../../img/works/Standard_house_Neros.jpg";
+import banya4x4 from "../../img/works/banya_4x4.jpg";
+import barnhouse1 from "../../img/works/barnhoue.jpg";
+import barnhouse2 from "../../img/works/barnHouse2.jpg";
+import bathroom from "../../img/works/bathroom.jpg";
+import house1 from "../../img/works/home.jpg";
+import house2 from "../../img/works/home5.jpg";
+import house3 from "../../img/works/house2.jpg";
+import house4 from "../../img/works/house_banya.jpg";
+import house5 from "../../img/works/house_banya2.jpg";
+import karkas from "../../img/works/karkas1.jpg";
+import veranda1 from "../../img/works/veranda.jpg";
+import veranda2 from "../../img/works/veranda2.jpg";
+import xozblok1 from "../../img/works/хозблок.jpg";
+import xozblok2 from "../../img/works/хозблок3.jpg";
 
 const galleryImages = [
-  { id: 1, src: img1.src, title: "Проект 1" },
-  { id: 2, src: img2.src, title: "Проект 2" },
-  { id: 3, src: img3.src, title: "Проект 3" },
-  { id: 4, src: img4.src, title: "Проект 4" },
-  { id: 5, src: img5.src, title: "Проект 5" },
-  { id: 6, src: img6.src, title: "Проект 6" },
-  { id: 7, src: img7.src, title: "Проект 7" },
-  { id: 8, src: img8.src, title: "Проект 8" },
-  { id: 9, src: img9.src, title: "Проект 9" },
-  { id: 10, src: img10.src, title: "Проект 10" },
-  { id: 11, src: img11.src, title: "Проект 11" },
-  { id: 12, src: img12.src, title: "Проект 12" },
+  { id: 1, src: banya4x4.src, title: "Баня 4×4" },
+  { id: 2, src: barnhouse1.src, title: "Барнхаус" },
+  { id: 3, src: barnhouse2.src, title: "Барнхаус — проект" },
+  { id: 4, src: bathroom.src, title: "Баня с моечной" },
+  { id: 5, src: house1.src, title: "Дом — проект" },
+  { id: 6, src: house2.src, title: "Дом 5" },
+  { id: 7, src: house3.src, title: "Дом 2" },
+  { id: 8, src: house4.src, title: "Дом с баней" },
+  { id: 9, src: house5.src, title: "Дом с баней — проект" },
+  { id: 10, src: karkas.src, title: "Каркасный дом" },
+  { id: 11, src: veranda1.src, title: "Веранда" },
+  { id: 12, src: veranda2.src, title: "Веранда — проект" },
+  { id: 13, src: xozblok1.src, title: "Хозблок" },
+  { id: 14, src: xozblok2.src, title: "Хозблок — проект" },
 ];
 
 const ITEMS_PER_PAGE = 1;
@@ -77,7 +81,7 @@ export default function GallerySection() {
   };
 
   return (
-    <section id="gallery" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative bg-pattern-frame">
+    <section id="gallery" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-background relative bg-pattern-frame">
       <div className="absolute top-0 left-0 right-0 h-px bg-line" />
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>

@@ -19,7 +19,7 @@ export const advantages: Advantage[] = [
     icon: Shield,
     title: "Гарантия",
     description:
-      "10 лет на все конструкции",
+      "3 года на все конструкции",
   },
   {
     icon: Clock,

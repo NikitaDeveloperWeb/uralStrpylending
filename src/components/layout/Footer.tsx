@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 const VKIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.368 1.26 2.184 1.818.616.42 1.084.328 1.084.328l2.178-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.489-.12-.331-.857-.244-.857-.244l-2.453.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.038-.91 1.92c-1.098 1.862-1.537 1.96-1.716 1.844-.416-.27-.312-1.085-.312-1.663 0-1.81.275-2.565-.535-2.762-.269-.065-.467-.108-1.154-.115-.881-.009-1.627.003-2.05.21-.282.138-.5.444-.367.462.164.021.535.1.732.368.254.346.245 1.12.245 1.12s.146 2.129-.34 2.392c-.333.18-.79-.187-1.772-1.865-.502-.859-.882-1.81-.882-1.81s-.073-.18-.204-.277c-.158-.117-.38-.154-.38-.154l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.838 4.3 3.92 6.467c1.907 1.987 4.073 1.857 4.073 1.857h.982z"/></svg>
@@ -17,9 +17,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 py-10 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <Home className="w-5 h-5 text-accent" />
-              <h3 className="text-lg font-light uppercase tracking-widest">УралСтройДерево</h3>
+            <div className="flex items-center gap-3 mb-6">
+              <img src="/images/logo_2.png" alt="УралСтройДерево" className="h-10 sm:h-12 w-auto" />
             </div>
             <p className="text-text-muted font-light leading-relaxed mb-4">
               Строим тёплые бани и каркасные дома по скандинавским
@@ -43,7 +42,11 @@ export default function Footer() {
                 { href: "#about", label: "О нас" },
                 { href: "#projects", label: "Проекты" },
                 { href: "#calculator", label: "Калькулятор" },
+                { href: "#advantages", label: "Преимущества" },
                 { href: "#gallery", label: "Галерея" },
+                { href: "#region", label: "Регион" },
+                { href: "#reviews", label: "Отзывы" },
+                { href: "#faq", label: "FAQ" },
                 { href: "#contacts", label: "Контакты" },
               ].map((item) => (
                 <li key={item.href}>

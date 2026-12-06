@@ -125,7 +125,7 @@ export default function ContactFormSection() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative border-b border-line">
+    <section id="contact" ref={sectionRef} className="py-16 sm:py-24 md:py-32 lg:py-40 bg-dark-surface relative border-b border-line">
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-6 sm:px-8">
         <ScrollAnimation>
           <SectionTitle
@@ -360,88 +360,6 @@ export default function ContactFormSection() {
                     <a href="mailto:sbk-modul@yandex.ru" className="text-accent underline">
                       sbk-modul@yandex.ru
                     </a>{' '}
-                    или позвонив по номеру{' '}
-                    <a href="tel:+79116358855" className="text-accent underline">
-                      +7 (911) 635-88-55
-                    </a>.
-                    Отзыв может сделать невозможным дальнейшее рассмотрение
-                    заявки.
-                  </p>
-                </div>
-                <p className="text-xs text-text-muted">
-                  Согласие не распространяется на рекламные и информационные
-                  рассылки. Их отправка требует отдельного основания и отдельного
-                  выбора пользователя.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Privacy modal */}
-        {showPrivacy && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
-            onClick={() => setShowPrivacy(false)}
-          >
-            <div
-              className="bg-background rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-lg font-medium text-foreground">
-                  Согласие на обработку персональных данных
-                </h2>
-                <button
-                  onClick={() => setShowPrivacy(false)}
-                  className="text-text-muted hover:text-foreground text-2xl leading-none"
-                >
-                  ×
-                </button>
-              </div>
-              <div className="space-y-4 text-sm text-text-muted font-light leading-relaxed">
-                <p className="text-xs text-text-muted">
-                  Редакция от 12 октября 2026 года
-                </p>
-                <p>
-                  Ставя отдельную отметку в форме и отправляя заявку на сайте
-                  «СБК МОДУЛЬ», я свободно, своей волей и в своём интересе даю
-                  согласие оператору — ИП Равинскому Андрею Николаевичу (ИНН
-                  531312758490, ОГРНИП 323530000004621) — на обработку
-                  персональных данных, указанных мной в этой заявке.
-                </p>
-                <div>
-                  <h3 className="font-medium text-foreground mb-2">Какие данные и для чего</h3>
-                  <p>
-                    Согласие распространяется на имя, номер телефона, адрес
-                    электронной почты (если указан), сведения о выбранном
-                    изделии, варианте, количестве и месте доставки, комментарии,
-                    а также данные в приложенном мной файле. Цель обработки —
-                    принять заявку, связаться со мной, уточнить запрос и
-                    подготовить ответ или коммерческое предложение.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-medium text-foreground mb-2">Действия с данными</h3>
-                  <p>
-                    Разрешаю сбор, запись, систематизацию, накопление, хранение,
-                    уточнение, извлечение, использование, передачу для обработки
-                    лицам, обеспечивающим работу сайта и обработку заявки,
-                    ��локирование, удаление и уничтожение данных с использованием
-                    средств автоматизации и без них, в объёме, необходимом для
-                    указанной цели.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-medium text-foreground mb-2">Срок действия и отзыв</h3>
-                  <p>
-                    Согласие действует до достижения цели обработки либо до его
-                    отзыва, если дальнейшее хранение или обработка не требуются
-                    по закону или для защиты прав оператора. Я могу отозвать
-                    согласие, направив обращение на{' '}
-                    <a href="mailto:sbk-modul@yandex.ru" className="text-accent underline">
-                      sbk-modul@yandex.ru
-                    </a>{" "}
                     или позвонив по номеру{' '}
                     <a href="tel:+79116358855" className="text-accent underline">
                       +7 (911) 635-88-55

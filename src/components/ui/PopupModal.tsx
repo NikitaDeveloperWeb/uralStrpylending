@@ -258,7 +258,7 @@ export default function PopupModal() {
                 {/* Изображение */}
                 <div className="relative hidden md:block">
                   <img
-                    src="/images/banya1.jpg"
+                    src="/img/works/banya_bg.jpg"
                     alt="Наша баня"
                     className="absolute inset-0 w-full h-full object-cover"
                   />

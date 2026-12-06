@@ -6,13 +6,13 @@ import ScrollAnimation from "@/components/ui/ScrollAnimation";
 
 export default function AdvantagesSection() {
   return (
-    <section className="py-16 sm:py-24 md:py-32 lg:py-40 bg-transparent relative border-b border-line text-foreground">
+    <section id="advantages" className="py-16 sm:py-24 md:py-32 lg:py-40 bg-background relative border-b border-line text-foreground">
       <div className="absolute top-0 left-0 right-0 h-px bg-line" />
       <div className="max-w-7xl xl:max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <ScrollAnimation>
           <SectionTitle
             title="Почему выбирают нас"
-            subtitle="Строим тёплые бани, которые служат десятилетиями"
+            subtitle="Строим тёплые бани и каркасные дома под ключ"
             dark={true}
           />
         </ScrollAnimation>

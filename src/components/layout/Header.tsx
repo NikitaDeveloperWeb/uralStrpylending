@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import CTAButton from "../ui/CTAButton";
 
 export default function Header() {
@@ -21,7 +21,11 @@ export default function Header() {
     { href: "#about", label: "О нас" },
     { href: "#projects", label: "Проекты" },
     { href: "#calculator", label: "Калькулятор" },
+    { href: "#advantages", label: "Преимущества" },
     { href: "#gallery", label: "Галерея" },
+    { href: "#region", label: "Регион" },
+    { href: "#reviews", label: "Отзывы" },
+    { href: "#faq", label: "FAQ" },
     { href: "#contacts", label: "Контакты" },
   ];
 
@@ -41,23 +45,22 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-beige/95 backdrop-blur-sm border-b border-line py-3"
-            : "bg-beige py-5"
+            : "bg-transparent py-5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-6">
           <a
             href="#"
-            className="flex items-center gap-2 text-black font-bold text-xl"
+            className={`flex items-center gap-3 flex-shrink-0 ${isScrolled ? "text-black" : "text-white"}`}
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            <Home className="w-6 h-6 text-accent" />
-            <span className="font-bold text-base sm:text-xl">УралСтройДерево</span>
+            <img src="/images/logo_2.png" alt="УралСтройДерево" className="h-20 w-auto" />
           </a>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6 ml-auto">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -66,7 +69,7 @@ export default function Header() {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className="text-black hover:text-accent font-medium transition-colors text-base uppercase tracking-widest"
+                className={`${isScrolled ? "text-black" : "text-white"} hover:text-accent font-medium transition-colors text-sm uppercase tracking-widest`}
               >
                 {item.label}
               </a>
@@ -77,7 +80,7 @@ export default function Header() {
           </nav>
 
           <button
-            className="md:hidden p-2 text-black"
+            className={`md:hidden p-2 ${isScrolled ? "text-black" : "text-white"}`}
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-6 h-6" />

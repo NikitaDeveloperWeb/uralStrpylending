@@ -30,15 +30,25 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/70" />
 
       <div className="relative z-10 px-5 sm:px-6 lg:px-12 py-16 sm:py-24 text-left w-full">
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-base sm:text-lg text-white/80 mb-4 sm:mb-6 tracking-wide font-medium flex items-center gap-2"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+          Строим по Челябинской области с 2011 года
+        </motion.p>
+
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-9xl font-light text-white mb-6 sm:mb-8 leading-tight tracking-tight"
         >
-          Баня, в которой
+          Каркасные дома
           <br />
-          <span className="text-accent">дышится легко</span>
+          и бани <span className="text-accent">под ключ</span>
         </motion.h1>
 
         <motion.p
