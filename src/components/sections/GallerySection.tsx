@@ -6,36 +6,21 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import SectionTitle from "@/components/ui/SectionTitle";
 
-import banya4x4 from "../../img/works/banya_4x4.jpg";
-import barnhouse1 from "../../img/works/barnhoue.jpg";
-import barnhouse2 from "../../img/works/barnHouse2.jpg";
-import bathroom from "../../img/works/bathroom.jpg";
-import house1 from "../../img/works/home.jpg";
-import house2 from "../../img/works/home5.jpg";
-import house3 from "../../img/works/house2.jpg";
-import house4 from "../../img/works/house_banya.jpg";
-import house5 from "../../img/works/house_banya2.jpg";
-import karkas from "../../img/works/karkas1.jpg";
-import veranda1 from "../../img/works/veranda.jpg";
-import veranda2 from "../../img/works/veranda2.jpg";
-import xozblok1 from "../../img/works/хозблок.jpg";
-import xozblok2 from "../../img/works/хозблок3.jpg";
-
 const galleryImages = [
-  { id: 1, src: banya4x4.src, title: "Баня 4×4" },
-  { id: 2, src: barnhouse1.src, title: "Барнхаус" },
-  { id: 3, src: barnhouse2.src, title: "Барнхаус — проект" },
-  { id: 4, src: bathroom.src, title: "Баня с моечной" },
-  { id: 5, src: house1.src, title: "Дом — проект" },
-  { id: 6, src: house2.src, title: "Дом 5" },
-  { id: 7, src: house3.src, title: "Дом 2" },
-  { id: 8, src: house4.src, title: "Дом с баней" },
-  { id: 9, src: house5.src, title: "Дом с баней — проект" },
-  { id: 10, src: karkas.src, title: "Каркасный дом" },
-  { id: 11, src: veranda1.src, title: "Веранда" },
-  { id: 12, src: veranda2.src, title: "Веранда — проект" },
-  { id: 13, src: xozblok1.src, title: "Хозблок" },
-  { id: 14, src: xozblok2.src, title: "Хозблок — проект" },
+  { id: 1, src: "/img/works/banya_4x4.jpg", title: "Баня 4×4" },
+  { id: 2, src: "/img/works/barnhoue.jpg", title: "Барнхаус" },
+  { id: 3, src: "/img/works/barnHouse2.jpg", title: "Барнхаус — проект" },
+  { id: 4, src: "/img/works/bathroom.jpg", title: "Баня с моечной" },
+  { id: 5, src: "/img/works/home.jpg", title: "Дом — проект" },
+  { id: 6, src: "/img/works/home5.jpg", title: "Дом 5" },
+  { id: 7, src: "/img/works/house2.jpg", title: "Дом 2" },
+  { id: 8, src: "/img/works/house_banya.jpg", title: "Дом с баней" },
+  { id: 9, src: "/img/works/house_banya2.jpg", title: "Дом с баней — проект" },
+  { id: 10, src: "/img/works/karkas1.jpg", title: "Каркасный дом" },
+  { id: 11, src: "/img/works/veranda.jpg", title: "Веранда" },
+  { id: 12, src: "/img/works/veranda2.jpg", title: "Веранда — проект" },
+  { id: 13, src: "/img/works/хозблок.jpg", title: "Хозблок" },
+  { id: 14, src: "/img/works/хозблок3.jpg", title: "Хозблок — проект" },
 ];
 
 const ITEMS_PER_PAGE = 1;
